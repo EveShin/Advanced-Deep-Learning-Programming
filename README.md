@@ -1,112 +1,112 @@
 # Advanced Deep Learning Programming
 
-This repository contains a comprehensive collection of deep learning implementations using PyTorch, progressing from fundamental optimization principles to state-of-the-art computer vision architectures based on recent research papers.
+PyTorch 프레임워크를 사용하여 딥러닝의 기초 최적화 원리부터 최신 논문 기반의 컴퓨터 비전 아키텍처까지 단계별로 학습하고 구현한 코드 저장소입니다.
 
-## Repository Structure and Learning Content
+## 폴더 구성 및 학습 내용
 
 ### 1. Basics
-Understanding visual data distribution and fundamental gradient descent principles.
+데이터의 시각적 분포 이해와 경사하강법(Gradient Descent)의 기본 원리를 실습합니다.
 
-- **gauss_visualizer.py**: Generates 2D Gaussian distribution data using `numpy.random.normal` and visualizes it in OpenCV coordinate system to understand the relationship between mean (mu) and spread (sigma).
-- **noise_to_target.py**: Implements optimization process from random noise tensor to target image using MSE Loss and gradient updates (`random_tensor - lr * grad`).
+- **gauss_visualizer.py**: `numpy.random.normal`을 이용해 2차원 가우시안 분포 데이터를 생성하고 OpenCV 좌표계에 시각화하여 데이터 중심(mu)과 퍼짐(sigma)의 관계를 학습합니다.
+- **noise_to_target.py**: 랜덤 노이즈 텐서에 MSE Loss와 그래디언트 업데이트(`random_tensor - lr * grad`)를 적용하여 타겟 이미지로 최적화되는 과정을 구현합니다.
 
 ### 2. NeuralNet
-Exploring non-linear classification capabilities of Multi-Layer Perceptrons (MLP) and evolution with layer depth.
+다층 퍼셉트론(MLP)의 비선형 분류 능력과 레이어 깊이에 따른 진화를 다룹니다.
 
 - **binary_mlp.py**:
-  - V1: Basic linear classification using single layer with Sigmoid activation
-  - V2: Layer deepening through addition of hidden layers
-  - V3: Deep neural network implementation using ReLU activation to solve gradient vanishing problem
+  - V1: 단일 레이어와 Sigmoid를 사용한 기초 선형 분류
+  - V2: 은닉층 추가를 통한 레이어 심화
+  - V3: ReLU 활성화 함수 도입으로 기울기 소실(Gradient Vanishing) 문제를 해결한 심층 신경망 구현
 
 ### 3. AlexNet
-Implementation of the architecture that initiated the modern Deep Learning era with GPU-accelerated training.
+본격적인 Deep Learning 시대를 연 아키텍처를 구현하고 GPU 가속 학습을 적용합니다.
 
-- **AlexNet_function.py**: Designs architecture with 11x11 large kernels, 5 convolutional layers, and MLP structure with Dropout.
-- **AlexNet_main.py**: Builds GPU-accelerated computation pipeline using zipfile-based data loading and `torch.cuda`.
+- **AlexNet_function.py**: 11x11 대형 커널과 5개의 Conv 레이어, Dropout이 포함된 MLP 구조를 설계합니다.
+- **AlexNet_main.py**: zipfile을 이용한 데이터 로딩과 `torch.cuda`를 통한 GPU 가속 연산 파이프라인을 구축합니다.
 
 ### 4. Attention
-Implementing mechanisms that allow models to focus on key information by weighting specific features.
+모델이 특정 피처에 가중치를 두어 핵심 정보에 집중하게 하는 기법을 실습합니다.
 
-- **function.py / main.py**: Integrates attention mechanisms such as SE (Squeeze-and-Excitation) modules into ResNet structure to recalibrate channel-wise relationships.
+- **function.py / main.py**: ResNet 구조에 SE(Squeeze-and-Excitation) 모듈 등을 통합하여 채널 간 관계를 재보정하는 어텐션 메커니즘을 학습합니다.
 
 ### 5. Augmentation
-Techniques to overcome data scarcity and improve model generalization performance.
+데이터 부족 문제를 극복하고 모델의 일반화 성능을 높이는 기법을 학습합니다.
 
-- **Data Augmentation.py**: Applies preprocessing techniques like Flip and Rotation in real-time during mini-batch training loops using OpenCV.
+- **Data Augmentation.py**: OpenCV를 활용하여 Flip(반전), Rotation(회전) 등의 전처리를 미니 배치 학습 루프에 실시간으로 적용합니다.
 
 ### 6. CNN
-Utilizing convolutional layers that preserve spatial information and efficient model management.
+공간 정보를 보존하는 컨볼루션 레이어 활용법과 효율적인 모델 관리법을 다룹니다.
 
-- **cnn_function.py**: Implements structured CNN architecture using Sequential modules and practices feature extraction process.
-- **cnn_main.py**: Builds model save and restore system using `state_dict` to resume training from checkpoints.
+- **cnn_function.py**: Sequential 모듈을 이용한 구조화된 CNN 아키텍처 및 특징 추출(Feature Extraction) 과정을 실습합니다.
+- **cnn_main.py**: `state_dict`를 활용한 모델 저장(Save) 및 중단된 지점부터 학습을 재개하는 복구(Restore) 시스템을 구축합니다.
 
 ### 7. DenseNet
-Learning architecture that maximizes information flow through feature map concatenation between layers.
+레이어 간 피처맵 결합을 통해 정보 흐름을 극대화하는 구조를 학습합니다.
 
-- **dense_function.py**: Implements Dense Blocks that combine outputs of all layers using `torch.cat` and Transition Layers that compress channel dimensions.
-- **dense_main.py**: Automates design of complex layer structures like DenseNet-121 using `ModuleList` and loops.
+- **dense_function.py**: 모든 레이어의 출력을 `torch.cat`으로 결합하는 Dense Block과 채널 수를 압축하는 Transition Layer를 구현합니다.
+- **dense_main.py**: `ModuleList`와 반복문을 활용하여 DenseNet-121과 같은 복잡한 레이어 구조를 자동화하여 설계합니다.
 
 ### 8. FCN
-Semantic Segmentation technology for classifying every pixel in an image.
+이미지 내 모든 픽셀의 클래스를 분류하는 Semantic Segmentation 기술을 다룹니다.
 
-- **fcn_network.py**: Implements VGG backbone-based FCN-32s and FCN-8s models for refined boundary restoration.
-- **fcn_main.py**: Maps pixel indices to actual colors using `VOC_COLORMAP` and visualizes prediction results.
+- **fcn_network.py**: VGG 백본 기반의 FCN-32s와 정교한 경계 복원을 위한 FCN-8s 모델을 구현합니다.
+- **fcn_main.py**: `VOC_COLORMAP`을 활용하여 픽셀 인덱스를 실제 색상으로 매핑하고 예측 결과를 시각화합니다.
 
 ### 9. ResNet
-Learning deep networks by overcoming gradient vanishing through Residual Learning.
+잔차 학습(Residual Learning)을 통해 기울기 소실 문제를 극복하고 깊은 망을 학습합니다.
 
-- **resnet_function.py**: Designs basic Residual Blocks and Bottleneck structures for computational efficiency.
-- **resnet_main.py**: Compares training stability of ResNet-18, ResNet-50, and Pre-activation structures for performance improvement.
+- **resnet_function.py**: 기본 Residual Block과 연산 효율을 위한 Bottleneck 구조를 설계합니다.
+- **resnet_main.py**: ResNet-18, 50 및 성능 개선을 위한 Pre-activation 구조의 학습 안정성을 비교합니다.
 
 ### 10. U-Net
-Symmetric encoder-decoder architecture specialized for medical imaging.
+의료 영상 등에 특화된 대칭적 인코더-디코더 아키텍처를 실습합니다.
 
-- **network_unet_.py**: Maximizes pixel-level precision through skip-connections that directly transfer encoder features to decoder.
-- **main_unet_.py**: Performs pixel accuracy measurement and model validation loops for segmentation evaluation.
+- **network_unet_.py**: 인코더의 특징을 디코더로 직접 전달하는 Skip-connection을 통해 픽셀 단위 정밀도를 극대화합니다.
+- **main_unet_.py**: 세그멘테이션 평가를 위한 픽셀 정확도(Pixel Accuracy) 측정과 모델 검증 루프를 수행합니다.
 
 ### 11. VGG
-Learning the standard of modern neural network design by deeply stacking small 3x3 filters.
+3x3 소형 필터를 깊게 쌓는 현대적인 신경망 설계 방식의 표준을 학습합니다.
 
-- **vgg_function.py**: Practices changes in feature extraction performance of VGG-16 and VGG-19 models through repetitive composition of convolutional blocks.
+- **vgg_function.py**: 컨볼루션 블록의 반복 구성을 통해 VGG-16, 19 모델의 특징 추출 성능 변화를 실습합니다.
 
-## Key Learning Points
+## 주요 학습 포인트
 
-### GPU Acceleration
-- Activation of `torch.cuda` and acceleration of tensor operations for data and models
+### GPU 가속
+- `torch.cuda` 활성화 및 데이터/모델의 텐서 연산 가속화
 
-### Performance Metrics
-- Implementation of Top-1/Top-5 Accuracy for classification
-- Pixel Accuracy for segmentation tasks
+### 성능 지표
+- 분류를 위한 Top-1/Top-5 Accuracy 구현
+- 세그멘테이션을 위한 Pixel Accuracy 구현
 
-### Data Management
-- Memory-efficient I/O logic by loading images directly from compressed files (zip)
+### 데이터 관리
+- 압축 파일(zip)에서 이미지를 직접 로드하여 메모리 효율을 높인 I/O 로직 적용
 
-## Technical Stack
+## 기술 스택
 
-- **Framework**: PyTorch
-- **Computer Vision**: OpenCV
-- **Numerical Computing**: NumPy
-- **Hardware Acceleration**: CUDA
+- **프레임워크**: PyTorch
+- **컴퓨터 비전**: OpenCV
+- **수치 연산**: NumPy
+- **하드웨어 가속**: CUDA
 
-## Prerequisites
+## 사전 요구사항
 
 ```bash
 pip install torch torchvision opencv-python numpy
 ```
 
-## Usage
+## 사용 방법
 
-Each module can be run independently. Navigate to the respective directory and execute the main script:
+각 모듈은 독립적으로 실행 가능합니다. 해당 디렉토리로 이동하여 메인 스크립트를 실행하세요:
 
 ```bash
 python <module_name>_main.py
 ```
 
-## Learning Path
+## 학습 경로
 
-1. Start with **Basics** to understand fundamental optimization principles
-2. Progress through **NeuralNet** and **CNN** for core deep learning concepts
-3. Explore classical architectures: **AlexNet**, **VGG**, **ResNet**
-4. Study advanced concepts: **Attention**, **DenseNet**
-5. Apply to specialized tasks: **FCN**, **U-Net** for segmentation
-6. Enhance with **Augmentation** techniques
+1. **Basics**로 시작하여 기본 최적화 원리를 이해합니다
+2. **NeuralNet**과 **CNN**을 통해 딥러닝 핵심 개념을 학습합니다
+3. 클래식 아키텍처를 탐구합니다: **AlexNet**, **VGG**, **ResNet**
+4. 고급 개념을 학습합니다: **Attention**, **DenseNet**
+5. 특화 작업에 적용합니다: 세그멘테이션을 위한 **FCN**, **U-Net**
+6. **Augmentation** 기법으로 성능을 향상시킵니다
